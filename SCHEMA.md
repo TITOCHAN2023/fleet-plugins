@@ -20,6 +20,7 @@ description:
   zh: 一句简短中文介绍。
 installable: false
 actions: []
+approval_actions: []
 artifacts: []
 ---
 ```
@@ -41,6 +42,7 @@ artifacts: []
 | `description.en`, `description.zh` | Short card text in both languages. |
 | `installable` | Whether Fleet Tool may ask Fleet Agent to install it. |
 | `actions` | Plugin protocol actions exposed after installation. |
+| `approval_actions` | Actions that always require local device approval, even when the general device permit is `allow`. Must be a subset of `actions`; omitted means `[]`. |
 | `artifacts` | Fixed platform binaries for an installable entry. |
 
 The Markdown body is required and may contain longer usage notes. Unknown front
@@ -62,4 +64,3 @@ artifacts:
 
 Supported OS values are `darwin`, `linux`, and `windows`; supported architectures
 are `amd64` and `arm64`. An `(os, arch)` pair may appear only once.
-

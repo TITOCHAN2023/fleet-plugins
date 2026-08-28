@@ -11,7 +11,7 @@ const ID = /^[a-z0-9][a-z0-9._-]{0,79}$/;
 const SHA256 = /^[0-9a-f]{64}$/;
 const ALLOWED_FIELDS = new Set([
   "schema_version", "id", "order", "name", "version", "publisher", "license",
-  "repository", "homepage", "categories", "description", "installable", "actions", "artifacts",
+  "repository", "homepage", "categories", "description", "installable", "actions", "approval_actions", "artifacts",
 ]);
 const OS = new Set(["darwin", "linux", "windows"]);
 const ARCH = new Set(["amd64", "arm64"]);
@@ -85,6 +85,11 @@ function validate(file) {
   if (!Array.isArray(meta.actions)) fail(file, "actions must be a list");
   const actions = meta.actions.map((value, index) => nonEmptyString(file, value, `actions.${index}`));
   if (new Set(actions).size !== actions.length) fail(file, "actions must be unique");
+  const rawApprovalActions = meta.approval_actions ?? [];
+  if (!Array.isArray(rawApprovalActions)) fail(file, "approval_actions must be a list");
+  const approvalActions = rawApprovalActions.map((value, index) => nonEmptyString(file, value, `approval_actions.${index}`));
+  if (new Set(approvalActions).size !== approvalActions.length) fail(file, "approval_actions must be unique");
+  if (approvalActions.some((action) => !actions.includes(action))) fail(file, "approval_actions must be a subset of actions");
   if (!Array.isArray(meta.artifacts)) fail(file, "artifacts must be a list");
   const seenPlatforms = new Set();
   const artifacts = meta.artifacts.map((artifact) => validateArtifact(file, artifact, seenPlatforms));
@@ -109,6 +114,7 @@ function validate(file) {
     description,
     installable: meta.installable,
     actions,
+    approval_actions: approvalActions,
     artifacts,
     source_file: relative(ROOT, file),
     body,
