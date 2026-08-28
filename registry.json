@@ -143,42 +143,42 @@
           "os": "darwin",
           "arch": "amd64",
           "url": "https://github.com/TITOCHAN2023/fleet-transfer-plugin/releases/download/v0.2.1/fleet-transfer-plugin-darwin-amd64",
-          "sha256": "786165afb6959e8c1967e560992ad69037d93d8397b00a0274a5043c462d79cf",
+          "sha256": "d1dff3751118726150a6fbb6dbb4330f0a607fc8ca24224acc7f2ee7becaf224",
           "entrypoint": "fleet-transfer-plugin"
         },
         {
           "os": "darwin",
           "arch": "arm64",
           "url": "https://github.com/TITOCHAN2023/fleet-transfer-plugin/releases/download/v0.2.1/fleet-transfer-plugin-darwin-arm64",
-          "sha256": "00d7bc4ae7e1279997df06e47e12923aa847d12798b7eed0fd9a68456d0fa72b",
+          "sha256": "8a4f4b783ef127d1fca6153bd909323fd0dbfea31f7b2bcb329892122b1a089a",
           "entrypoint": "fleet-transfer-plugin"
         },
         {
           "os": "linux",
           "arch": "amd64",
           "url": "https://github.com/TITOCHAN2023/fleet-transfer-plugin/releases/download/v0.2.1/fleet-transfer-plugin-linux-amd64",
-          "sha256": "cf75221e54e94988e7530ba8b2bf20f81b940999478a934d5ae714013c6e11bb",
+          "sha256": "46ce171f74daf3f078868f900e54e4247bb39a1b2606826f0d04908e4f0af2f8",
           "entrypoint": "fleet-transfer-plugin"
         },
         {
           "os": "linux",
           "arch": "arm64",
           "url": "https://github.com/TITOCHAN2023/fleet-transfer-plugin/releases/download/v0.2.1/fleet-transfer-plugin-linux-arm64",
-          "sha256": "896a6aa875df106199b3b13325afaedfbb5ae52717f9333df2440abf9637668b",
+          "sha256": "09ed68709a78ae405cd93297e39d5f07d143fff6597a9a70e6f8b70c40aedd58",
           "entrypoint": "fleet-transfer-plugin"
         },
         {
           "os": "windows",
           "arch": "amd64",
           "url": "https://github.com/TITOCHAN2023/fleet-transfer-plugin/releases/download/v0.2.1/fleet-transfer-plugin-windows-amd64.exe",
-          "sha256": "6e772b205b9858533c08465f1e55ef0db6de8ce3c35233f128c1d7e0a17dcf44",
+          "sha256": "8daf3012730b5c9a5807f1b50626be281835213827777d13663fb41d6bf23997",
           "entrypoint": "fleet-transfer-plugin.exe"
         },
         {
           "os": "windows",
           "arch": "arm64",
           "url": "https://github.com/TITOCHAN2023/fleet-transfer-plugin/releases/download/v0.2.1/fleet-transfer-plugin-windows-arm64.exe",
-          "sha256": "bdbbd6811037a795c6835be5c1d75fc8ebac351c00cd055bdffa4925e7645c36",
+          "sha256": "ebe63200e831e12c50d7a63560f25bd1b86d4ddd7501756bafb9b14459075d3b",
           "entrypoint": "fleet-transfer-plugin.exe"
         }
       ],
