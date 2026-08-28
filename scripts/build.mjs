@@ -8,6 +8,8 @@ const PLUGINS_DIR = join(ROOT, "plugins");
 const OUT = join(ROOT, "registry.json");
 const CHECK = process.argv.includes("--check");
 const ID = /^[a-z0-9][a-z0-9._-]{0,79}$/;
+const ACTION = /^[a-z0-9._-]{1,80}$/;
+const VERSION = /^[0-9A-Za-z._+-]{1,80}$/;
 const SHA256 = /^[0-9a-f]{64}$/;
 const ALLOWED_FIELDS = new Set([
   "schema_version", "id", "order", "name", "version", "publisher", "license",
@@ -44,6 +46,33 @@ function httpsUrl(file, value, field, host) {
   return text;
 }
 
+function actionName(file, value, field) {
+  const action = nonEmptyString(file, value, field);
+  if (!ACTION.test(action) || action === "__proto__") {
+    fail(file, `${field} must use lowercase ASCII [a-z0-9._-] and must not be __proto__`);
+  }
+  return action;
+}
+
+function pluginVersion(file, value) {
+  const version = nonEmptyString(file, value, "version");
+  if (!VERSION.test(version)) {
+    fail(file, "version must use 1-80 ASCII letters, digits, dot, underscore, plus, or hyphen");
+  }
+  return version;
+}
+
+function officialRepository(file, value) {
+  const repository = nonEmptyString(file, value, "repository");
+  const match = repository.match(
+    /^https:\/\/github\.com\/TITOCHAN2023\/([a-z0-9][a-z0-9._-]{0,79})$/,
+  );
+  if (!match || !ID.test(match[1])) {
+    fail(file, "repository must be exactly https://github.com/TITOCHAN2023/<valid-id>");
+  }
+  return repository;
+}
+
 function parseMarkdown(file) {
   const source = readFileSync(file, "utf8").replaceAll("\r\n", "\n");
   const match = source.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
@@ -70,7 +99,18 @@ function validateArtifact(file, artifact, seen, repository, version) {
   const url = httpsUrl(file, artifact.url, `artifacts.${platform}.url`, "github.com");
   const parsed = new URL(url);
   const repositoryPath = new URL(repository).pathname.replace(/\/$/, "");
-  if (!parsed.pathname.startsWith(`${repositoryPath}/releases/download/v${version}/`)) fail(file, `artifact ${platform} must come from this plugin repository and v${version}`);
+  const releasePrefix = `${repositoryPath}/releases/download/v${version}/`;
+  const filename = parsed.pathname.slice(releasePrefix.length);
+  if (
+    parsed.username ||
+    parsed.password ||
+    parsed.port ||
+    parsed.search ||
+    parsed.hash ||
+    !parsed.pathname.startsWith(releasePrefix) ||
+    !filename ||
+    filename.includes("/")
+  ) fail(file, `artifact ${platform} must come from this plugin repository and v${version}`);
   if (!SHA256.test(artifact.sha256)) fail(file, `artifact ${platform} has an invalid SHA-256`);
   const entrypoint = nonEmptyString(file, artifact.entrypoint, `artifacts.${platform}.entrypoint`);
   if (entrypoint.includes("/") || entrypoint.includes("\\") || entrypoint === "." || entrypoint === "..") fail(file, `artifact ${platform} has an invalid entrypoint`);
@@ -83,7 +123,7 @@ function validate(file) {
   const id = nonEmptyString(file, meta.id, "id");
   if (!ID.test(id)) fail(file, "id must match [a-z0-9._-]+ and be at most 80 characters");
   if (!Number.isInteger(meta.order)) fail(file, "order must be an integer");
-  const repository = httpsUrl(file, meta.repository, "repository", "github.com");
+  const repository = officialRepository(file, meta.repository);
   const homepage = httpsUrl(file, meta.homepage, "homepage");
   if (!Array.isArray(meta.categories) || !meta.categories.length) fail(file, "categories must be a non-empty list");
   const categories = meta.categories.map((value, index) => nonEmptyString(file, value, `categories.${index}`));
@@ -95,7 +135,7 @@ function validate(file) {
   if (Object.keys(meta.description).some((key) => key !== "en" && key !== "zh")) fail(file, "description only supports en and zh");
   if (typeof meta.installable !== "boolean") fail(file, "installable must be true or false");
   if (!Array.isArray(meta.actions)) fail(file, "actions must be a list");
-  const actions = meta.actions.map((value, index) => nonEmptyString(file, value, `actions.${index}`));
+  const actions = meta.actions.map((value, index) => actionName(file, value, `actions.${index}`));
   if (new Set(actions).size !== actions.length) fail(file, "actions must be unique");
   const runtime = meta.runtime === undefined ? "task" : nonEmptyString(file, meta.runtime, "runtime");
   if (!RUNTIME.has(runtime)) fail(file, "runtime must be task or peer");
@@ -106,6 +146,7 @@ function validate(file) {
   if (specEntries.length && specEntries.length !== actions.length) fail(file, "action_specs must describe every declared action or be omitted");
   for (const [action, spec] of specEntries) {
     const field = `action_specs.${action}`;
+    actionName(file, action, field);
     if (!actions.includes(action)) fail(file, `${field} refers to an undeclared action`);
     if (!spec || typeof spec !== "object" || Array.isArray(spec)) fail(file, `${field} must be a mapping`);
     exactKeys(file, spec, ["runtime", "role"], field);
@@ -155,19 +196,21 @@ function validate(file) {
   for (const [action, spec] of Object.entries(actionSpecs)) {
     if (spec.runtime === "peer" && !referencedPeerActions.has(action)) fail(file, `action_specs.${action} is not referenced by a peer protocol role`);
   }
+  if (runtime === "task" && (peerProtocols.length || Object.values(actionSpecs).some((spec) => spec.runtime === "peer"))) {
+    fail(file, "task runtime cannot declare peer actions or peer_protocols");
+  }
   if (runtime === "peer" && !peerProtocols.length) fail(file, "peer runtime requires peer_protocols");
   const rawApprovalActions = meta.approval_actions ?? [];
   if (!Array.isArray(rawApprovalActions)) fail(file, "approval_actions must be a list");
-  const approvalActions = rawApprovalActions.map((value, index) => nonEmptyString(file, value, `approval_actions.${index}`));
+  const approvalActions = rawApprovalActions.map((value, index) => actionName(file, value, `approval_actions.${index}`));
   if (new Set(approvalActions).size !== approvalActions.length) fail(file, "approval_actions must be unique");
   if (approvalActions.some((action) => !actions.includes(action))) fail(file, "approval_actions must be a subset of actions");
   if (!Array.isArray(meta.artifacts)) fail(file, "artifacts must be a list");
-  const version = nonEmptyString(file, meta.version, "version");
+  const version = pluginVersion(file, meta.version);
   const seenPlatforms = new Set();
   const artifacts = meta.artifacts.map((artifact) => validateArtifact(file, artifact, seenPlatforms, repository, version));
   if (meta.installable) {
     if (meta.publisher !== "Fleet Official") fail(file, "installable entries must use publisher Fleet Official");
-    if (!new URL(repository).pathname.startsWith("/TITOCHAN2023/")) fail(file, "installable entries must use a Fleet-controlled distribution repository");
     if (!actions.length || !artifacts.length) fail(file, "installable entries require actions and artifacts");
   } else if (artifacts.length) {
     fail(file, "non-installable entries cannot publish artifacts");

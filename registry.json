@@ -6,7 +6,7 @@
       "id": "fleet.acp",
       "order": 10,
       "name": "Fleet ACP",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "publisher": "Fleet Official",
       "license": "MIT",
       "repository": "https://github.com/TITOCHAN2023/fleet-acp-plugin",
@@ -44,55 +44,55 @@
         {
           "os": "darwin",
           "arch": "amd64",
-          "url": "https://github.com/TITOCHAN2023/fleet-acp-plugin/releases/download/v0.1.1/fleet-acp-plugin-darwin-amd64",
-          "sha256": "25ab86abbcd5e889f29531ba95a63730ba5798f9404d3508da526461bd1244bb",
+          "url": "https://github.com/TITOCHAN2023/fleet-acp-plugin/releases/download/v0.1.2/fleet-acp-plugin-darwin-amd64",
+          "sha256": "1d65934218e65bb270465badef5ca0797ad2a3d3a7b3ecd3804053b795543e01",
           "entrypoint": "fleet-acp-plugin"
         },
         {
           "os": "darwin",
           "arch": "arm64",
-          "url": "https://github.com/TITOCHAN2023/fleet-acp-plugin/releases/download/v0.1.1/fleet-acp-plugin-darwin-arm64",
-          "sha256": "1a08c3e723ebe373b70f19ccfdfb98bc82ab4c64097f56a499d8c2be55b40142",
+          "url": "https://github.com/TITOCHAN2023/fleet-acp-plugin/releases/download/v0.1.2/fleet-acp-plugin-darwin-arm64",
+          "sha256": "5d3dbcb5951ec911cbf84cb57541d4c14e7111d520376f3ac8914abf6a63f42f",
           "entrypoint": "fleet-acp-plugin"
         },
         {
           "os": "linux",
           "arch": "amd64",
-          "url": "https://github.com/TITOCHAN2023/fleet-acp-plugin/releases/download/v0.1.1/fleet-acp-plugin-linux-amd64",
-          "sha256": "069f76b0d09eaa85c3f7f4fee6e4429feb21f7b01a513fcfd1b1b1621c1eb582",
+          "url": "https://github.com/TITOCHAN2023/fleet-acp-plugin/releases/download/v0.1.2/fleet-acp-plugin-linux-amd64",
+          "sha256": "a0ccffbaee0caf03ab78e6846cb40bb552d5a40ffaddb5ff6ca1ab2cac10c049",
           "entrypoint": "fleet-acp-plugin"
         },
         {
           "os": "linux",
           "arch": "arm64",
-          "url": "https://github.com/TITOCHAN2023/fleet-acp-plugin/releases/download/v0.1.1/fleet-acp-plugin-linux-arm64",
-          "sha256": "3303af62d35c39bf456387dd1e01dfa033657e5c2e4d9327ed92c49e1939d4e1",
+          "url": "https://github.com/TITOCHAN2023/fleet-acp-plugin/releases/download/v0.1.2/fleet-acp-plugin-linux-arm64",
+          "sha256": "b5c672cb26b2a3a8fcdf7a3bdf3b32208f3b07dff2110b4baf85b1732c270530",
           "entrypoint": "fleet-acp-plugin"
         },
         {
           "os": "windows",
           "arch": "amd64",
-          "url": "https://github.com/TITOCHAN2023/fleet-acp-plugin/releases/download/v0.1.1/fleet-acp-plugin-windows-amd64.exe",
-          "sha256": "c1f47c9a121ad41f660d2334a43dd8db996f29647bade893991bcf750d035c3f",
+          "url": "https://github.com/TITOCHAN2023/fleet-acp-plugin/releases/download/v0.1.2/fleet-acp-plugin-windows-amd64.exe",
+          "sha256": "19a7f6f5c31e2fb666134014ad96561d3ee5a796d130fd02d3a428092f7097fc",
           "entrypoint": "fleet-acp-plugin.exe"
         },
         {
           "os": "windows",
           "arch": "arm64",
-          "url": "https://github.com/TITOCHAN2023/fleet-acp-plugin/releases/download/v0.1.1/fleet-acp-plugin-windows-arm64.exe",
-          "sha256": "ece2feabe67807a08680fbbbefe02cb5ff85c4fbc29adf6c411bce54a04e6775",
+          "url": "https://github.com/TITOCHAN2023/fleet-acp-plugin/releases/download/v0.1.2/fleet-acp-plugin-windows-arm64.exe",
+          "sha256": "f624b94c35a7b86cd057464281025000a115f9ca71f0365a5ca0d12dc717df9f",
           "entrypoint": "fleet-acp-plugin.exe"
         }
       ],
       "source_file": "plugins/fleet-acp.md",
-      "body": "# Fleet ACP\n\nFleet ACP is an MIT-licensed bridge between Fleet and Agent Client Protocol v1.\nThe remote machine owns its ACP-compatible agent, account, model, and API keys.\nThe plugin only initializes that local process, creates a session, delegates a\nprompt, and returns streamed output through the existing Fleet task ticket.\nVersion 0.1.1 keeps this one-shot task ABI while enforcing hard request,\nconfiguration, ACP frame, update-count, and collected-output limits, and cleans\nup the delegated process tree on cancellation.\n\nInstall it by asking an AI connected to Fleet Tool to call `install_plugin` with\n`plugin_id` set to `fleet.acp`. Software changes always require confirmation on\nthe target device."
+      "body": "# Fleet ACP\n\nFleet ACP is an MIT-licensed bridge between Fleet and Agent Client Protocol v1.\nThe remote machine owns its ACP-compatible agent, account, model, and API keys.\nThe plugin only initializes that local process, creates a session, delegates a\nprompt, and returns streamed output through the existing Fleet task ticket.\nVersion 0.1.2 keeps this one-shot task ABI while enforcing hard request,\nconfiguration, ACP frame, update-count, and collected-output limits. It drains\nstderr without unbounded retention and propagates shutdown into nested ACP\nprocess groups before forcefully cleaning up the delegated process tree.\n\nInstall it by asking an AI connected to Fleet Tool to call `install_plugin` with\n`plugin_id` set to `fleet.acp`. Software changes always require confirmation on\nthe target device."
     },
     {
       "schema_version": 1,
       "id": "fleet.transfer",
       "order": 20,
       "name": "Fleet Transfer",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "publisher": "Fleet Official",
       "license": "MIT",
       "repository": "https://github.com/TITOCHAN2023/fleet-transfer-plugin",
@@ -142,48 +142,48 @@
         {
           "os": "darwin",
           "arch": "amd64",
-          "url": "https://github.com/TITOCHAN2023/fleet-transfer-plugin/releases/download/v0.2.0/fleet-transfer-plugin-darwin-amd64",
-          "sha256": "dfe2097fa45654845c7b0642890023751f49558f60143abc193614d199caea48",
+          "url": "https://github.com/TITOCHAN2023/fleet-transfer-plugin/releases/download/v0.2.1/fleet-transfer-plugin-darwin-amd64",
+          "sha256": "786165afb6959e8c1967e560992ad69037d93d8397b00a0274a5043c462d79cf",
           "entrypoint": "fleet-transfer-plugin"
         },
         {
           "os": "darwin",
           "arch": "arm64",
-          "url": "https://github.com/TITOCHAN2023/fleet-transfer-plugin/releases/download/v0.2.0/fleet-transfer-plugin-darwin-arm64",
-          "sha256": "2436b1d927d79eb4888c0c6b250043b25ae7c397ac47cd7b5c1ef1e1e9bc10bf",
+          "url": "https://github.com/TITOCHAN2023/fleet-transfer-plugin/releases/download/v0.2.1/fleet-transfer-plugin-darwin-arm64",
+          "sha256": "00d7bc4ae7e1279997df06e47e12923aa847d12798b7eed0fd9a68456d0fa72b",
           "entrypoint": "fleet-transfer-plugin"
         },
         {
           "os": "linux",
           "arch": "amd64",
-          "url": "https://github.com/TITOCHAN2023/fleet-transfer-plugin/releases/download/v0.2.0/fleet-transfer-plugin-linux-amd64",
-          "sha256": "5f1b3f5c020d01b2c6ee1db26572acc8041760bff63ad86c317854db7d0001e4",
+          "url": "https://github.com/TITOCHAN2023/fleet-transfer-plugin/releases/download/v0.2.1/fleet-transfer-plugin-linux-amd64",
+          "sha256": "cf75221e54e94988e7530ba8b2bf20f81b940999478a934d5ae714013c6e11bb",
           "entrypoint": "fleet-transfer-plugin"
         },
         {
           "os": "linux",
           "arch": "arm64",
-          "url": "https://github.com/TITOCHAN2023/fleet-transfer-plugin/releases/download/v0.2.0/fleet-transfer-plugin-linux-arm64",
-          "sha256": "c5c2f8cc8477bea7669f642cf3bb663ccd57cfb38f067035c4c55608b547eba7",
+          "url": "https://github.com/TITOCHAN2023/fleet-transfer-plugin/releases/download/v0.2.1/fleet-transfer-plugin-linux-arm64",
+          "sha256": "896a6aa875df106199b3b13325afaedfbb5ae52717f9333df2440abf9637668b",
           "entrypoint": "fleet-transfer-plugin"
         },
         {
           "os": "windows",
           "arch": "amd64",
-          "url": "https://github.com/TITOCHAN2023/fleet-transfer-plugin/releases/download/v0.2.0/fleet-transfer-plugin-windows-amd64.exe",
-          "sha256": "61ee3a4519632985fc95e0e78b4b96e91182bae2ea207aea109eed06f1b3ab4e",
+          "url": "https://github.com/TITOCHAN2023/fleet-transfer-plugin/releases/download/v0.2.1/fleet-transfer-plugin-windows-amd64.exe",
+          "sha256": "6e772b205b9858533c08465f1e55ef0db6de8ce3c35233f128c1d7e0a17dcf44",
           "entrypoint": "fleet-transfer-plugin.exe"
         },
         {
           "os": "windows",
           "arch": "arm64",
-          "url": "https://github.com/TITOCHAN2023/fleet-transfer-plugin/releases/download/v0.2.0/fleet-transfer-plugin-windows-arm64.exe",
-          "sha256": "788b74c4a7e9af8da74022d1ae018ec2801ba13522ad0742e9ef26cc7c0ebc9b",
+          "url": "https://github.com/TITOCHAN2023/fleet-transfer-plugin/releases/download/v0.2.1/fleet-transfer-plugin-windows-arm64.exe",
+          "sha256": "bdbbd6811037a795c6835be5c1d75fc8ebac351c00cd055bdffa4925e7645c36",
           "entrypoint": "fleet-transfer-plugin.exe"
         }
       ],
       "source_file": "plugins/fleet-transfer.md",
-      "body": "# Fleet Transfer\n\n`fleet.transfer` is the official file-system adapter for Fleet's direct-only\nfile transfer path. Fleet core authenticates the account and endpoints, signs a\nshort-lived direct-session ticket, and requires one-time approval on both\ndevices. The plugin then reads or writes one regular file through the generic\nbounded `fleet.plugin.peer.v1` ABI.\n\nFile bytes use a dedicated reliable WebRTC DataChannel. The Worker and Durable\nObject carry only authentication, signaling, status, and short-lived tickets.\nIf a direct connection cannot be established, the transfer fails instead of\nfalling back to WebSocket, Worker, R2, TURN, or another relay.\n\nVersion 0.2.0 keeps manifest, chunk/hash, resume, acknowledgement, and commit\ninside the two plugin endpoints' private `fleet.transfer.v2` DATA protocol.\nFleet core preserves opaque DATA frame boundaries and does not understand file\ntransfer. One file, SHA-256 integrity, verified resume checkpoints, safe\ncancellation, and no-clobber publication are supported. Directories, symbolic\nlinks, special files, overwrite, and cross-account transfer remain excluded."
+      "body": "# Fleet Transfer\n\n`fleet.transfer` is the official file-system adapter for Fleet's direct-only\nfile transfer path. Fleet core authenticates the account and endpoints, signs a\nshort-lived direct-session ticket, and requires one-time approval on both\ndevices. The plugin then reads or writes one regular file through the generic\nbounded `fleet.plugin.peer.v1` ABI.\n\nFile bytes use a dedicated reliable WebRTC DataChannel. The Worker and Durable\nObject carry only authentication, signaling, status, and short-lived tickets.\nIf a direct connection cannot be established, the transfer fails instead of\nfalling back to WebSocket, Worker, R2, TURN, or another relay.\n\nVersion 0.2.1 keeps manifest, chunk/hash, resume, acknowledgement, and commit\ninside the two plugin endpoints' private `fleet.transfer.v2` DATA protocol.\nFleet core preserves opaque DATA frame boundaries and does not understand file\ntransfer. One file, SHA-256 integrity, verified resume checkpoints, safe\ncancellation, no-clobber publication, and idempotent completion retry backed by\na transfer-bound local receipt are supported. Directories, symbolic links,\nspecial files, overwrite, and cross-account transfer remain excluded."
     }
   ]
 }

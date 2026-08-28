@@ -3,7 +3,7 @@ schema_version: 1
 id: fleet.transfer
 order: 20
 name: Fleet Transfer
-version: 0.2.0
+version: 0.2.1
 publisher: Fleet Official
 license: MIT
 repository: https://github.com/TITOCHAN2023/fleet-transfer-plugin
@@ -35,33 +35,33 @@ peer_protocols:
 artifacts:
   - os: darwin
     arch: amd64
-    url: https://github.com/TITOCHAN2023/fleet-transfer-plugin/releases/download/v0.2.0/fleet-transfer-plugin-darwin-amd64
-    sha256: dfe2097fa45654845c7b0642890023751f49558f60143abc193614d199caea48
+    url: https://github.com/TITOCHAN2023/fleet-transfer-plugin/releases/download/v0.2.1/fleet-transfer-plugin-darwin-amd64
+    sha256: 786165afb6959e8c1967e560992ad69037d93d8397b00a0274a5043c462d79cf
     entrypoint: fleet-transfer-plugin
   - os: darwin
     arch: arm64
-    url: https://github.com/TITOCHAN2023/fleet-transfer-plugin/releases/download/v0.2.0/fleet-transfer-plugin-darwin-arm64
-    sha256: 2436b1d927d79eb4888c0c6b250043b25ae7c397ac47cd7b5c1ef1e1e9bc10bf
+    url: https://github.com/TITOCHAN2023/fleet-transfer-plugin/releases/download/v0.2.1/fleet-transfer-plugin-darwin-arm64
+    sha256: 00d7bc4ae7e1279997df06e47e12923aa847d12798b7eed0fd9a68456d0fa72b
     entrypoint: fleet-transfer-plugin
   - os: linux
     arch: amd64
-    url: https://github.com/TITOCHAN2023/fleet-transfer-plugin/releases/download/v0.2.0/fleet-transfer-plugin-linux-amd64
-    sha256: 5f1b3f5c020d01b2c6ee1db26572acc8041760bff63ad86c317854db7d0001e4
+    url: https://github.com/TITOCHAN2023/fleet-transfer-plugin/releases/download/v0.2.1/fleet-transfer-plugin-linux-amd64
+    sha256: cf75221e54e94988e7530ba8b2bf20f81b940999478a934d5ae714013c6e11bb
     entrypoint: fleet-transfer-plugin
   - os: linux
     arch: arm64
-    url: https://github.com/TITOCHAN2023/fleet-transfer-plugin/releases/download/v0.2.0/fleet-transfer-plugin-linux-arm64
-    sha256: c5c2f8cc8477bea7669f642cf3bb663ccd57cfb38f067035c4c55608b547eba7
+    url: https://github.com/TITOCHAN2023/fleet-transfer-plugin/releases/download/v0.2.1/fleet-transfer-plugin-linux-arm64
+    sha256: 896a6aa875df106199b3b13325afaedfbb5ae52717f9333df2440abf9637668b
     entrypoint: fleet-transfer-plugin
   - os: windows
     arch: amd64
-    url: https://github.com/TITOCHAN2023/fleet-transfer-plugin/releases/download/v0.2.0/fleet-transfer-plugin-windows-amd64.exe
-    sha256: 61ee3a4519632985fc95e0e78b4b96e91182bae2ea207aea109eed06f1b3ab4e
+    url: https://github.com/TITOCHAN2023/fleet-transfer-plugin/releases/download/v0.2.1/fleet-transfer-plugin-windows-amd64.exe
+    sha256: 6e772b205b9858533c08465f1e55ef0db6de8ce3c35233f128c1d7e0a17dcf44
     entrypoint: fleet-transfer-plugin.exe
   - os: windows
     arch: arm64
-    url: https://github.com/TITOCHAN2023/fleet-transfer-plugin/releases/download/v0.2.0/fleet-transfer-plugin-windows-arm64.exe
-    sha256: 788b74c4a7e9af8da74022d1ae018ec2801ba13522ad0742e9ef26cc7c0ebc9b
+    url: https://github.com/TITOCHAN2023/fleet-transfer-plugin/releases/download/v0.2.1/fleet-transfer-plugin-windows-arm64.exe
+    sha256: bdbbd6811037a795c6835be5c1d75fc8ebac351c00cd055bdffa4925e7645c36
     entrypoint: fleet-transfer-plugin.exe
 ---
 
@@ -78,9 +78,10 @@ Object carry only authentication, signaling, status, and short-lived tickets.
 If a direct connection cannot be established, the transfer fails instead of
 falling back to WebSocket, Worker, R2, TURN, or another relay.
 
-Version 0.2.0 keeps manifest, chunk/hash, resume, acknowledgement, and commit
+Version 0.2.1 keeps manifest, chunk/hash, resume, acknowledgement, and commit
 inside the two plugin endpoints' private `fleet.transfer.v2` DATA protocol.
 Fleet core preserves opaque DATA frame boundaries and does not understand file
 transfer. One file, SHA-256 integrity, verified resume checkpoints, safe
-cancellation, and no-clobber publication are supported. Directories, symbolic
-links, special files, overwrite, and cross-account transfer remain excluded.
+cancellation, no-clobber publication, and idempotent completion retry backed by
+a transfer-bound local receipt are supported. Directories, symbolic links,
+special files, overwrite, and cross-account transfer remain excluded.
