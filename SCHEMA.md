@@ -19,8 +19,11 @@ description:
   en: One short English sentence.
   zh: 一句简短中文介绍。
 installable: false
+runtime: task
 actions: []
 approval_actions: []
+action_specs: {}
+peer_protocols: []
 artifacts: []
 ---
 ```
@@ -41,12 +44,42 @@ artifacts: []
 | `categories` | One or more short category labels. |
 | `description.en`, `description.zh` | Short card text in both languages. |
 | `installable` | Whether Fleet Tool may ask Fleet Agent to install it. |
+| `runtime` | Optional `task` or `peer`; omitted entries are normalized to legacy `task`. |
 | `actions` | Plugin protocol actions exposed after installation. |
 | `approval_actions` | Actions that always require local device approval, even when the general device permit is `allow`. Must be a subset of `actions`; omitted means `[]`. |
+| `action_specs` | Optional mapping covering every action. Each value contains only `runtime`; peer actions also require their exact `role`. Omitted legacy entries normalize to `{}`. |
+| `peer_protocols` | Optional list of generic peer protocol declarations. Omitted entries normalize to `[]`. |
 | `artifacts` | Fixed platform binaries for an installable entry. |
 
 The Markdown body is required and may contain longer usage notes. Unknown front
 matter fields fail validation so misspellings cannot silently disappear.
+
+## Peer runtime
+
+A peer plugin declares its exact generic ABI, ordered direct transport,
+one-time approval on both endpoints, and a role-to-action mapping:
+
+```yaml
+runtime: peer
+actions: [prepare_source, prepare_target]
+action_specs:
+  prepare_source: {runtime: peer, role: source}
+  prepare_target: {runtime: peer, role: target}
+peer_protocols:
+  - id: fleet.transfer.v2
+    abi: fleet.plugin.peer.v1
+    transport: direct_ordered
+    approval: both_once
+    roles: {source: prepare_source, target: prepare_target}
+```
+
+The only accepted peer ABI, transport, and approval values are exactly those in
+the example. Peer ABI v1 has exactly two logical roles, `source` and `target`;
+other or missing roles fail validation. Every declared action spec must
+reference an action, every peer action must be referenced once by its matching
+role, and unknown nested fields fail validation. Business fields such as
+manifests, chunks, hashes, resume offsets, and ACP methods do not belong in this
+registry schema.
 
 ## Installable entries
 

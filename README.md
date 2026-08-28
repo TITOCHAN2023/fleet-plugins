@@ -30,3 +30,11 @@ SHA-256 digest. The device still asks its local user before changing software.
 - Fleet Agent independently validates the manifest, platform, source URL, size,
   and digest before replacing a plugin binary.
 
+## Runtime declarations
+
+Entries without runtime metadata remain legacy one-shot `task` plugins. New
+entries may explicitly declare `task` action specs or the generic `peer`
+runtime. Peer declarations are fail-closed: the registry accepts only
+`fleet.plugin.peer.v1`, `direct_ordered`, `both_once`, and exact role-to-action
+references. Plugin-specific transfer or ACP fields stay inside plugin DATA and
+never become registry or Fleet core schema.
