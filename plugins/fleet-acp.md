@@ -70,5 +70,6 @@ stderr without unbounded retention and propagates shutdown into nested ACP
 process groups before forcefully cleaning up the delegated process tree.
 
 Install it by asking an AI connected to Fleet Tool to call `install_plugin` with
-`plugin_id` set to `fleet.acp`. Software changes always require confirmation on
-the target device.
+`plugin_id` set to `fleet.acp`. The target Agent applies its device permit:
+`off` refuses, `ask` prompts locally, and `allow` installs without a second
+plugin confirmation. Release and executable SHA-256 checks remain mandatory.

@@ -46,7 +46,7 @@ artifacts: []
 | `installable` | Whether Fleet Tool may ask Fleet Agent to install it. |
 | `runtime` | Optional `task` or `peer`; omitted entries are normalized to legacy `task`. |
 | `actions` | Plugin protocol actions exposed after installation. |
-| `approval_actions` | Actions that always require local device approval, even when the general device permit is `allow`. Must be a subset of `actions`; omitted means `[]`. |
+| `approval_actions` | Schema-v1 compatibility metadata retained for older consumers. It cannot override the device permit. Must be a subset of `actions`; omitted means `[]`. |
 | `action_specs` | Optional mapping covering every action. Each value contains only `runtime`; peer actions also require their exact `role`. Omitted legacy entries normalize to `{}`. |
 | `peer_protocols` | Optional list of generic peer protocol declarations. Omitted entries normalize to `[]`. |
 | `artifacts` | Fixed platform binaries for an installable entry. |
@@ -57,7 +57,7 @@ matter fields fail validation so misspellings cannot silently disappear.
 ## Peer runtime
 
 A peer plugin declares its exact generic ABI, ordered direct transport,
-one-time approval on both endpoints, and a role-to-action mapping:
+one local authorization decision on each endpoint, and a role-to-action mapping:
 
 ```yaml
 runtime: peer
@@ -80,6 +80,11 @@ reference an action, every peer action must be referenced once by its matching
 role, and unknown nested fields fail validation. Business fields such as
 manifests, chunks, hashes, resume offsets, and ACP methods do not belong in this
 registry schema.
+
+`both_once` means that each endpoint completes one local authorization
+decision for the session. A Fleet Agent applies its device permit: `off`
+refuses, `ask` prompts locally, and `allow` authorizes without another
+plugin click. A resumed round reuses that session decision.
 
 ## Installable entries
 

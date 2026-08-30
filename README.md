@@ -18,7 +18,9 @@ GitHub for a mutable manifest while an install request is running.
 
 A curated entry may be listed with `installable: false`. Remote installation is
 enabled only after Fleet publishes fixed release artifacts and records every
-SHA-256 digest. The device still asks its local user before changing software.
+SHA-256 digest. Install, removal, task execution, and peer sessions follow the
+target Agent's device permit: `off` refuses, `ask` prompts locally, and
+`allow` authorizes without a second plugin click.
 
 ## Trust model
 

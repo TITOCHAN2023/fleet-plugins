@@ -69,9 +69,11 @@ artifacts:
 
 `fleet.transfer` is the official file-system adapter for Fleet's direct-only
 file transfer path. Fleet core authenticates the account and endpoints, signs a
-short-lived direct-session ticket, and requires one-time approval on both
-devices. The plugin then reads or writes one regular file through the generic
-bounded `fleet.plugin.peer.v1` ABI.
+short-lived direct-session ticket, and requires one local authorization
+decision on each endpoint. A device Agent applies its permit: `off` refuses,
+`ask` prompts locally, and `allow` authorizes without another plugin click.
+The plugin then reads or writes one regular file through the generic bounded
+`fleet.plugin.peer.v1` ABI.
 
 File bytes use a dedicated reliable WebRTC DataChannel. The Worker and Durable
 Object carry only authentication, signaling, status, and short-lived tickets.
